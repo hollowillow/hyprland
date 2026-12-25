@@ -1,23 +1,33 @@
 -- https://wiki.hypr.land/Configuring/Basics/Window-Rules/ 
 -- WORKSPACES
+local ws = {}  
+for i, w in ipairs(workspaces) do  
+    ws[w.name] = i  
+end
+
 hl.window_rule({
-    match = { class = browser },
-    workspace = 'name:browser',
+    match = { class = '^(librewolf)$' },
+    workspace = ws.browser,
 })
 hl.window_rule({
     match = { class = '^(mpv)$' },
-    workspace = 'name:media',
+    workspace = ws.media,
     fullscreen = true,
     opaque = true,
 })
 hl.window_rule({
     match = { class = '^(steam)$' },
-    workspace = 'name:games',
+    workspace = ws.games,
+    -- fullscreen = true,
+})
+hl.window_rule({
+    match = { class = '.*ElyPrismLauncher.*' },
+    workspace = ws.games,
     -- fullscreen = true,
 })
 hl.window_rule({
     match = { class = '.*RetroArch.*' },
-    workspace = 'name:games',
+    workspace = ws.games,
     fullscreen = true,
 })
 

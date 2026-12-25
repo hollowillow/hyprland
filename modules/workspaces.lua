@@ -5,6 +5,6 @@ for i, ws in ipairs(workspaces) do
 end
 
 hl.workspace_rule({
-    workspace   = "special",
+    workspace   = "special:scratchpad",
     gaps_out = 140,
 })
