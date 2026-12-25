@@ -1,7 +1,13 @@
 -- https://wiki.hypr.land/Configuring/Basics/Binds/
 -- SUBMAPS and KEYBIND SETS ---
-require('modules.submaps.masterRatio')
-require('modules.submaps.masterLayout')
+
+local ws = hl.get_active_workspace()  
+if ws.tiled_layout == "master" then  
+    require('modules.submaps.master')
+elseif ws.tiled_layout == "scrolling" then  
+    require('modules.submaps.scrolling')
+end
+
 require('modules.submaps.passthrough')
 require('modules.submaps.print')
 require('modules.submaps.media')
@@ -70,39 +76,6 @@ for i, ws in pairs(workspaces) do
         { description = "Move focused window to workspace " .. ws.name }
     )
 end
-
-hl.bind(mainMod .. " + j",
-    hl.dsp.layout("cyclenext"),
-    { description = "Focus next window in master layout" }
-)
-hl.bind(mainMod .. " + k",
-    hl.dsp.layout("cycleprev"),
-    { description = "Focus previous window in master layout" }
-)
-hl.bind(mainMod .. " + h",
-    hl.dsp.layout("focusmaster"),
-    { description = "Focus master" }
-)
-hl.bind(mainMod .. " + SHIFT + j",
-    hl.dsp.layout("swapnext"),
-    { description = "Swap current window with next window" }
-)
-hl.bind(mainMod .. " + SHIFT + k",
-    hl.dsp.layout("swapprev"),
-    { description = "Swap current window with previous window" }
-)
-hl.bind(mainMod .. " + SHIFT + h",
-    hl.dsp.layout("swapwithmaster"),
-    { description = "Swap current window with master window" }
-)
-hl.bind(mainMod .. " + CONTROL + j",
-    hl.dsp.layout("rollnext"),
-    { description = "Rotate stack forward" }
-)
-hl.bind(mainMod .. " + CONTROL + k",
-    hl.dsp.layout("rollprev"),
-    { description = "Rotate stack backward" }
-)
 
 -- special workspace
 hl.bind(mainMod .. " + G",

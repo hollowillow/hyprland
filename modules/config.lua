@@ -20,12 +20,7 @@ hl.config({
         },
         border_size = 2,
         allow_tearing = false,
-        layout = "master",
-    },
-    master = {
-        mfact = 0.618,
-        orientation = "left",
-        new_status = "slave",
+        layout = "scrolling",
     },
     decoration = {
         shadow = {
@@ -43,5 +38,8 @@ hl.config({
         no_update_news = true,
         no_donation_nag = true,
         enforce_permissions = false,
+    },
+    render = {
+        cm_auto_hdr = 0,
     }
 })
