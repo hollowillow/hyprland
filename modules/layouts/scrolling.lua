@@ -7,12 +7,21 @@ hl.config({
 })
 
 -- window navigation
+-- hl.bind(mainMod .. " + j",
+--     hl.dsp.window.cycle_next({ next = true }),
+--     { description = "", repeating = true }
+-- )
+-- hl.bind(mainMod .. " + k",
+--     hl.dsp.window.cycle_next({ next = false }),
+--     { description = "", repeating = true }
+-- )
+
 hl.bind(mainMod .. " + j",
-    hl.dsp.window.cycle_next({ next = true }),
+    hl.dsp.layout("focus r"),
     { description = "", repeating = true }
 )
 hl.bind(mainMod .. " + k",
-    hl.dsp.window.cycle_next({ next = false }),
+    hl.dsp.layout("focus l"),
     { description = "", repeating = true }
 )
 

@@ -15,11 +15,13 @@ hl.window_rule({
     fullscreen = true,
     opaque = true,
 })
+
 hl.window_rule({
     match = { class = '^(steam)$' },
     workspace = ws.games,
     -- fullscreen = true,
 })
+
 hl.window_rule({
     match = { class = '.*ElyPrismLauncher.*' },
     workspace = ws.games,
