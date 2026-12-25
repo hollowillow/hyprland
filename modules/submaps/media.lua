@@ -32,3 +32,16 @@ hl.bind("XF86AudioMute",
     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
     { description = "Mute volume", repeating = true }
 )
+
+hl.bind(mainMod .. " + XF86AudioRaiseVolume",
+    hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 5%+"),
+    { description = "Raise volume", repeating = true }
+)
+hl.bind(mainMod .. " + XF86AudioLowerVolume",
+    hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SOURCE@ 5%-"),
+    { description = "Lower volume", repeating = true }
+)
+hl.bind(mainMod .. " + XF86AudioMute",
+    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+    { description = "Mute volume", repeating = true }
+)
